@@ -42,3 +42,9 @@ def detect_voice(
         "confidenceScore": 0.5,
         "explanation": "API reachable and responding correctly"
     }
+@app.get("/api/voice-detection")
+def detect_voice_get():
+    return {
+        "status": "error",
+        "message": "Use POST method for this endpoint"
+    }
