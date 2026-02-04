@@ -6,10 +6,12 @@ app = FastAPI(title="AI Voice Detection API")
 
 SECRET_API_KEY = os.getenv("API_KEY")
 
+
 class VoiceRequest(BaseModel):
     language: str
     audioFormat: str
     audioBase64: str
+
 
 class VoiceResponse(BaseModel):
     status: str
@@ -24,9 +26,9 @@ def health():
     return {"status": "API is running"}
 
 
-@app.post("/api/voice-detection", response_model=VoiceResponse)
+@app.api_route("/api/voice-detection", methods=["POST", "GET", "OPTIONS"])
 def detect_voice(
-    request: VoiceRequest,
+    request: VoiceRequest = None,
     x_api_key: str = Header(None)
 ):
     if not x_api_key or x_api_key != SECRET_API_KEY:
@@ -37,14 +39,8 @@ def detect_voice(
 
     return {
         "status": "success",
-        "language": request.language,
+        "language": request.language if request else "Unknown",
         "classification": "HUMAN",
         "confidenceScore": 0.5,
         "explanation": "API reachable and responding correctly"
-    }
-@app.get("/api/voice-detection")
-def detect_voice_get():
-    return {
-        "status": "error",
-        "message": "Use POST method for this endpoint"
     }
